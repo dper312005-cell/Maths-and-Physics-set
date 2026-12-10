@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{problem}{Problem}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ans}[1]{\par\smallskip\noindent\textbf{Answer:} #1}
+% Switch to \showsolutionsfalse to hide worked solutions
+\newif\ifshowsolutions
+\showsolutionstrue
+\newcommand{\sol}[1]{\ifshowsolutions\par\smallskip\noindent\textit{Solution.} #1\fi}
+
+\title{Mathematics and Physics Problem Set (Up to Class 12 Level)}
+\author{Drakhshan Perween}
+\date{2nd Dec 2026}
+
+\begin{document}
+\maketitle
+
+%==================================================
+\section{Mathematics}
+%==================================================
+
+\begin{problem}[Definite integral]
+Evaluate
+\[
+I=\int_0^{\pi/2}\frac{\sin^{5}x}{\sin^{5}x+\cos^{5}x}\dd x .
+\]
+\ans{$I=\dfrac{\pi}{4}$}
+\sol{ we have,\[ I = \int_0^\frac{\pi}{2} \left(\frac{\sin^5x}{\sin^5x + \cos^5x}\right) \,dx  \]
+Using the property, $\int_0^a f(x)\dd x=\int_0^a f(a-x)\dd x$ 
+we get
+\[I=\int_0^{\pi/2}\dfrac{\cos^5x}{\cos^5x+\sin^5x}\dd x\].
+Adding the two expressions gives, 
+\begin{align} 
+2I&= \int_0^\frac{\pi}{2} \left( \frac{\sin^5x }{sin^5x + \cos^5x} + \frac {\cos^5x}{\sin^5x + \cos^5x}\right) \,dx \nonumber\\
+2I&=\int_0^{\pi/2}1\dd x=\dfrac{\pi}{2},\nonumber \\
+I &=\dfrac{\pi}{4}. \nonumber
+ \end{align}}
+\end{problem}
+
+\begin{problem}[Area under curves]
+Find the area of the region enclosed by the parabola $y^{2}=4x$ and the line $y=2x-4$.
+\ans{$9$ square units}
+\sol{Substituting $y=2x-4$ into $y^2=4x$ gives
+$x^2-5x+4=0$, so $x=1,4$;
+Therefore the intersection points are $(1,-2)$ and $(4,4)$. Integrating with respect to $y$ from $-2$ to $4$:
+\begin{align}
+A&=\int_{-2}^{4}\left(\frac{y+4}{2}-\frac{y^{2}}{4}\right)\dd y \nonumber \\
+&=\left[\frac{y^2}{4}+2y-\frac{y^3}{12}\right]_{-2}^{4} \nonumber \\
+&=\frac{20}{3}+\frac{7}{3} \nonumber \\
+&=9 . \nonumber
+\end{align}}
+\end{problem}
+
+\begin{problem}[Differential equation]
+Solve the initial value problem
+\[
+(x^{2}+1)\frac{\dd y}{\dd x}+2xy=4x^{2},\qquad y(0)=1 .
+\]
+\ans{$y=\dfrac{4x^{3}+3}{3(x^{2}+1)}$}
+\sol{We have,
+\begin{align}
+\dfrac{\dd}{\dd x}\big[(x^2+1)y\big].  \\ 
+(x^2+1)y&=\dfrac{4x^3}{3}+C && \text{On Integrating eq. (1)}\nonumber \\ \text{Using y(0)=1 gives C=1}, \nonumber \\ 
+\text {Therefore}, y&=\dfrac{4x^3+3}{3(x^2+1)}.\end{align}}
+\end{problem}
+
+\begin{problem}[Matrices]
+Let $A=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$. Find $A^{2026}$.
+\ans{$A^{2026}=-I=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}$}
+\sol{$A^2=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}=-I$.
+
+Hence'
+$A^{2026}=(A^2)^{1013}=(-I)^{1013}=-I$ \{ since $1013$ is odd.\}}
+\end{problem}
+
+\begin{problem}[Bayes' theorem]
+Bag I contains 3 red and 2 black balls; Bag II contains 2 red and 4 black balls.
+A fair die is thrown: if a 1 or 2 appears, a ball is drawn from Bag I; otherwise a ball is drawn from Bag II.
+Given that the ball drawn is red, find the probability that it came from Bag I.
+\ans{$\dfrac{9}{19}$}
+\sol{$P(\mathrm{I})=\tfrac13$, $P(\mathrm{II})=\tfrac23$, $P(R\mid \mathrm{I})= \frac{P(R \cap \mathrm{I})}{P(\mathrm{I})} =\tfrac35$, 
+$P(R\mid \mathrm{II}) = \frac{P(R\cap \mathrm{II}}{P(\mathrm{II)}}=\tfrac13$.
+\begin{align}
+P(\mathrm{I}\mid R) &=\frac{P(\mathrm{I})\cdot P(R\mid \mathrm{II)}}{P(\mathrm{I)\cdot P(R \mid \mathrm{I})+ P(\mathrm{II})\cdot P(R\mid \mathrm{II})}} \nonumber \\ &= \frac{\tfrac13\cdot\tfrac35}{\tfrac13\cdot\tfrac35+\tfrac23\cdot\tfrac13} \nonumber \\
+&=\frac{1/5}{1/5+2/9} \nonumber \\&=\frac{9}{19} \nonumber
+\end{align}}
+\end{problem}
+
+\begin{problem}[Three-dimensional geometry]
+Find the shortest distance between the lines
+\[
+\frac{x-1}{2}=\frac{y-2}{3}=\frac{z-3}{4}
+\qquad\text{and}\qquad
+\frac{x-2}{3}=\frac{y-4}{4}=\frac{z-5}{5}.
+\]
+\ans{$\dfrac{1}{\sqrt6}$ units}
+\sol{Direction vectors: $\vec b_1=(2,3,4)$, $\vec b_2=(3,4,5)$.
+$\vec b_1\times\vec b_2=(-1,2,-1)$, with magnitude $\mid \vec b_1 \times \vec b_2 \mid = \sqrt6$.
+Joining points: $\vec a_2-\vec a_1=(1,2,2)$. Then 
+\[
+d=\frac{|(\vec a_2-\vec a_1)\cdot(\vec b_1\times\vec b_2)|}{|\vec b_1\times\vec b_2|}
+=\frac{|-1+4-2|}{\sqrt6}=\frac1{\sqrt6}.
+\]}
+\end{problem}
+
+\begin{problem}[Maxima and minima]
+An open box is made from a square sheet of cardboard of side $18$ cm by cutting equal squares of side $x$
+from each corner and folding up the sides. Find the value of $x$ that maximizes the volume, and the maximum volume.
+\ans{$x=3$ cm, $V_{\max}=432\ \text{cm}^3$}
+\sol{ We have, Side of cardboard = $18 cm$.
+side of small squares cut out i.e. height of the box formed = $x cm$.
+Therefore volume of box formed will be,\begin{equation}V(x)=x(18-2x)^2\nonumber\end{equation} for $0<x<9$. Then
+\begin{align}V'(x)&=(18-2x)(18-6x) = 0 && \text{(differentiating with respect to x)} \nonumber \\\Rightarrow x&=3 \ and \ x=9 \nonumber \end{align} Since $x=9$ gives zero volume, therefore $x=3$ is the required value of $x$.
+\begin{align}V''(3) <0 && \text{(again differentiating with respect to $x$} )\nonumber\end{align}confirms a maximum, and $V(3)=3\cdot12^2=432$ is the required maximum volume.}
+\end{problem}
+
+%==================================================
+\section{Physics}
+%==================================================
+
+\begin{problem}[Newton's laws]
+A block of mass $4\ \text{kg}$ rests on a smooth horizontal table and is connected by a light string over a
+frictionless pulley at the table's edge to a hanging block of mass $2\ \text{kg}$. Take $g=10\ \text{m s}^{-2}$.
+Find the acceleration of the system and the tension in the string.
+\ans{$a=\dfrac{10}{3}\ \text{m s}^{-2}\approx3.33\ \text{m s}^{-2}$, \quad $T=\dfrac{40}{3}\ \text{N}\approx13.3\ \text{N}$}
+\sol{\begin{align} \text{For the hanging mass:} \ m_2g-T &=m_2a \nonumber\\\text{For the table mass:} \ T&=m_1a\nonumber \\
+\text{Adding:} \ a&=\dfrac{m_2g}{m_1+m_2}=\dfrac{20}{6}=\dfrac{10}{3} \nonumber\\ and \ T&=4\times\dfrac{10}{3}=\dfrac{40}{3} N.\nonumber\end 
+{align}}
+\end{problem}
+
+\begin{problem}[Rolling motion]
+A uniform solid sphere rolls without slipping down an incline of angle $\theta$.
+Find (a) its linear acceleration and (b) the minimum coefficient of static friction needed for pure rolling.
+\ans{(a) $a=\tfrac57\,g\sin\theta$; \quad (b) $\mu_{\min}=\tfrac27\tan\theta$}
+\sol{\begin{align} \text{Moment of Inertia of the disc,} \ I &=\tfrac{2}{5}MR^2 \quad and \quad  \ a =\alpha R \nonumber \\
+Mg\sin\theta-f=Ma \nonumber \\ \text{and} \quad f R=I\alpha \nonumber \\\Rightarrow f=\tfrac{2}{5}Ma \nonumber \\
+\text{So} \quad a =\tfrac{5}{7}g\sin\theta \nonumber \\ \text{and} \quad f & =\tfrac{2}{7}Mg\sin\theta. \quad Since N=Mg\cos\theta \nonumber \\
+\mu\ge f/N=\tfrac{2}{7}\tan\theta \nonumber\end{align}}
+\end{problem}
+
+\begin{problem}[Capacitors]
+A $6\ \mu\text{F}$ capacitor is charged to $100\ \text{V}$ and then disconnected from the battery.
+It is then connected in parallel to an uncharged $3\ \mu\text{F}$ capacitor.
+Find (a) the common final potential difference and (b) the energy lost in the process.
+\ans{(a) $\dfrac{200}{3}\ \text{V}\approx66.7\ \text{V}$; \quad (b) $10\ \text{mJ}$}
+\sol{Charge is conserved: $Q=6\times10^{-6}\times100=6\times10^{-4}$ C, shared across
+$9\ \mu$F, so $V=\dfrac{600}{9}=\dfrac{200}{3}$ V.
+
+Initial energy: $\tfrac12(6\times10^{-6})(100)^2=0.03$ J.
+
+Final energy: $\tfrac12(9\times10^{-6})\left(\tfrac{200}{3}\right)^2=0.02$ J.
+
+Energy lost $=0.01$ J $=10$ mJ (dissipated in connecting wires and radiated).}
+\end{problem}
+
+\begin{problem}[Internal resistance]
+A cell of emf $E$ and internal resistance $r$ drives a current of $2\ \text{A}$ through an external resistance of
+$2\ \Omega$, and a current of $1\ \text{A}$ through an external resistance of $5\ \Omega$.
+Find $E$ and $r$.
+\ans{$E=6\ \text{V}$, $r=1\ \Omega$}
+\sol{We have $I = 2A$ and $R=2\omega$ 
+
+Therefore by ohm's law, \[E= I(R+r) \quad Hence \quad E=2(2+r) \quad and \quad E=1(5+r)\]. Equating both equations: \[4+2r=5+r\Rightarrow r=1\ \Omega\],
+hence $E=6$ V.}
+\end{problem}
+
+\begin{problem}[Charged particle in a magnetic field]
+A proton, starting from rest, is accelerated through a potential difference of $1000\ \text{V}$ and then enters a
+uniform magnetic field of $0.1\ \text{T}$ perpendicular to its velocity. Find the radius of its circular path.
+(Use $m_p=1.67\times10^{-27}\ \text{kg}$, $e=1.6\times10^{-19}\ \text{C}$.)
+\ans{$r\approx4.6\ \text{cm}$}
+\sol{From $eV=\tfrac12mv^2$, $v=\sqrt{2eV/m}$. The radius is
+\[
+r=\frac{mv}{eB}=\frac1B\sqrt{\frac{2mV}{e}}
+=\frac{1}{0.1}\sqrt{\frac{2(1.67\times10^{-27})(10^{3})}{1.6\times10^{-19}}}
+\approx\frac{4.57\times10^{-3}}{0.1}\approx0.046\ \text{m}.
+\]}
+\end{problem}
+
+\begin{problem}[Young's double slit experiment]
+In a double slit experiment the slit separation is $0.5\ \text{mm}$, the screen is $1\ \text{m}$ away, and the light has
+wavelength $600\ \text{nm}$. Find (a) the fringe width, (b) the distance of the third bright fringe from the central
+maximum, and (c) the new fringe width if the entire setup is immersed in water of refractive index $4/3$.
+\ans{(a) $1.2\ \text{mm}$; \quad (b) $3.6\ \text{mm}$; \quad (c) $0.9\ \text{mm}$}
+\sol{(a) $\beta=\dfrac{\lambda D}{d}=\dfrac{600\times10^{-9}\times1}{0.5\times10^{-3}}=1.2$ mm.
+(b) $y_3=3\beta=3.6$ mm.
+(c) In water, $\lambda'=\lambda/\mu$, so $\beta'=\beta/\mu=1.2\times\tfrac34=0.9$ mm.}
+\end{problem}
+
+\begin{problem}[Photoelectric effect]
+Light of wavelength $300\ \text{nm}$ falls on a metal of work function $2.0\ \text{eV}$.
+Find (a) the maximum kinetic energy of the emitted electrons, (b) the stopping potential, and
+(c) the threshold wavelength. (Use $hc=1240\ \text{eV nm}$.)
+\ans{(a) $\approx2.13\ \text{eV}$; \quad (b) $\approx2.13\ \text{V}$; \quad (c) $620\ \text{nm}$}
+\sol{Photon energy: $E=\dfrac{1240}{300}\approx4.13$ eV.
+$K_{\max}=E-\phi=4.13-2.0\approx2.13$ eV, so $V_0=K_{\max}/e\approx2.13$ V.
+Threshold: $\lambda_0=\dfrac{hc}{\phi}=\dfrac{1240}{2.0}=620$ nm.}
+\end{problem}
+
+\end{document}
